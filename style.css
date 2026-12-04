@@ -1,0 +1,218 @@
+/* ==========================================================
+   Aperture Society - shared stylesheet (all three pages)
+   Theme: a darkroom. Dark slate header with film-strip holes,
+   cool grey page, "safelight" red for actions.
+   ========================================================== */
+
+:root {
+  --ink: #1b2a3a;        /* deep slate, main text + header */
+  --paper: #eaeff2;      /* cool grey page background */
+  --card: #ffffff;
+  --safelight: #b3202a;  /* buttons and highlights */
+  --safelight-dark: #8a1820;
+  --fixer: #1f7a7a;      /* "good" status */
+  --stop-bath: #f2c14e;  /* film-frame highlight */
+  --line: #c5d0d8;
+  --muted: #55646f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+h1 { font-size: 2.2rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.45rem; margin-top: 0; }
+
+a { color: var(--safelight-dark); }
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--stop-bath);
+  outline-offset: 2px;
+}
+
+/* ---------- header, nav, footer ---------- */
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.9rem 1rem 0;
+}
+.site-header .brand {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  margin: 0;
+}
+.site-header nav ul {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.site-header nav a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px 4px 0 0;
+}
+.site-header nav a:hover { background: rgba(255, 255, 255, 0.15); }
+.site-header nav a.current { background: var(--paper); color: var(--ink); font-weight: 600; }
+
+/* film-strip perforations under the header */
+.film-edge {
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, var(--paper) 0 14px, transparent 14px 28px) center / 100% 6px no-repeat,
+    #0f1823;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1rem;
+  text-align: center;
+  background: var(--ink);
+  color: #cfd8de;
+  font-size: 0.9rem;
+}
+
+main { max-width: 1050px; margin: 0 auto; padding: 1.2rem 1rem; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.note {
+  border-left: 5px solid var(--stop-bath);
+  background: #fff8e3;
+  padding: 0.7rem 1rem;
+  margin: 1rem 0;
+}
+
+/* ---------- home page: film strip of three summary frames ---------- */
+.film-strip {
+  display: flex;
+  gap: 0.9rem;
+  background: #0f1823;
+  padding: 1.4rem 0.9rem;
+  border-radius: 6px;
+  margin: 1rem 0 1.4rem;
+  overflow-x: auto;
+}
+.frame {
+  flex: 1 0 180px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid #0f1823;
+  outline: 2px solid var(--stop-bath);
+  border-radius: 3px;
+  padding: 1rem;
+  text-align: center;
+}
+.frame .frame-label { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.frame .frame-value { margin: 0.2rem 0 0; font-family: Georgia, serif; font-size: 1.9rem; font-weight: bold; }
+
+/* ---------- buttons ---------- */
+button, .button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  background: var(--safelight);
+  color: #fff;
+}
+button:hover { background: var(--safelight-dark); }
+button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+button.secondary:hover { background: #e3eaee; }
+button.small { padding: 0.3rem 0.7rem; font-size: 0.9rem; }
+
+/* ---------- form controls ---------- */
+label { font-weight: 600; display: block; margin-bottom: 0.25rem; }
+input, select, textarea {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #8c9aa5;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  max-width: 100%;
+}
+input[type="number"].qty { width: 5rem; }
+textarea { width: 100%; min-height: 6rem; resize: vertical; }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+.filter-bar > div { flex: 1 1 200px; }
+.filter-bar input, .filter-bar select { width: 100%; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; margin-top: 0.8rem; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; background: #fff; }
+th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--ink); color: #fff; }
+td.desc { font-size: 0.9rem; color: var(--muted); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+
+/* ---------- planner layout ---------- */
+.planner-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+@media (min-width: 900px) {
+  .planner-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
+}
+
+dl.quote { margin: 0; }
+dl.quote div { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px dashed var(--line); }
+dl.quote dt { font-weight: 600; }
+dl.quote dd { margin: 0; font-variant-numeric: tabular-nums; }
+dl.quote .final { font-size: 1.2rem; border-bottom: 0; padding-top: 0.7rem; }
+
+/* status / message colours (always paired with words, never colour only) */
+.hidden { display: none; }
+.msg { padding: 0.6rem 0.9rem; border-radius: 4px; margin: 0.6rem 0; }
+.msg-ok { background: #def2f0; border-left: 5px solid var(--fixer); }
+.msg-error { background: #fbe3e5; border-left: 5px solid var(--safelight); }
+.msg-info { background: #fff8e3; border-left: 5px solid var(--stop-bath); }
+
+.status-within { background: #def2f0; border-left: 5px solid var(--fixer); }
+.status-exact { background: #e4ecfa; border-left: 5px solid #3a5ba0; }
+.status-over { background: #fbe3e5; border-left: 5px solid var(--safelight); }
+.status-invalid { background: #fff8e3; border-left: 5px solid var(--stop-bath); }
+
+/* ---------- registration form ---------- */
+fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 1rem; padding: 0.8rem 1rem; }
+legend { font-weight: 700; padding: 0 0.4rem; }
+.field { margin-bottom: 1rem; }
+.field input, .field select { width: 100%; max-width: 380px; }
+.choice { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; }
+.choice label { margin: 0; font-weight: 400; }
+.choice input { width: auto; }
+.error { display: block; color: var(--safelight-dark); font-size: 0.9rem; min-height: 1.2rem; font-weight: 600; }
+input.invalid, select.invalid, textarea.invalid { border: 2px solid var(--safelight); background: #fff4f4; }
+.counter { font-size: 0.9rem; color: var(--muted); }
+.counter.over-limit { color: var(--safelight-dark); font-weight: 700; }
+.button-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+#confirmation { border-left: 6px solid var(--fixer); }
+#confirmation dl { margin: 0; }
+#confirmation dt { font-weight: 700; }
+#confirmation dd { margin: 0 0 0.5rem; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.7rem; }
+  .site-header nav a { padding: 0.45rem 0.7rem; }
+  main { padding: 0.8rem 0.6rem; }
+}
