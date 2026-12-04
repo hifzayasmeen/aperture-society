@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperture Society - Membership Request</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="brand">Aperture Society</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Activity Planner</a></li>
+        <li><a href="registration.html" class="current">Membership Request</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="film-edge" aria-hidden="true"></div>
+
+  <main>
+    <h1>Membership Request</h1>
+    <p>Use dummy details only. Nothing is sent anywhere; this page just checks your answers.</p>
+
+    <form id="member-form" class="panel" novalidate>
+      <fieldset>
+        <legend>About you</legend>
+
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="full-name" name="fullName" autocomplete="off">
+          <span class="error" id="full-name-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="text" id="email" name="email" autocomplete="off" placeholder="name@example.com">
+          <span class="error" id="email-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="age">Age (16 to 65)</label>
+          <input type="number" id="age" name="age">
+          <span class="error" id="age-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="pref-date">Preferred orientation date</label>
+          <input type="date" id="pref-date" name="preferredDate">
+          <span class="error" id="pref-date-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your membership</legend>
+
+        <div class="field">
+          <label for="wing">Which wing do you want to join?</label>
+          <select id="wing" name="wing">
+            <option value="">-- Choose a wing --</option>
+            <option value="Photography">Photography</option>
+            <option value="Videography">Videography</option>
+            <option value="Editing and Design">Editing and Design</option>
+            <option value="Events and Media">Events and Media</option>
+          </select>
+          <span class="error" id="wing-error" role="alert"></span>
+        </div>
+
+        <fieldset id="membership-group">
+          <legend>Membership type</legend>
+          <div class="choice">
+            <input type="radio" id="type-regular" name="membership" value="Regular" checked>
+            <label for="type-regular">Regular member</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="type-associate" name="membership" value="Associate">
+            <label for="type-associate">Associate member</label>
+          </div>
+          <span class="error" id="membership-error" role="alert"></span>
+        </fieldset>
+
+        <fieldset id="interests-group">
+          <legend>What suits you? (choose at least one)</legend>
+          <div class="choice">
+            <input type="checkbox" id="opt-camera" name="interests" value="I own a camera">
+            <label for="opt-camera">I own a camera</label>
+          </div>
+          <div class="choice">
+            <input type="checkbox" id="opt-loan" name="interests" value="I need an equipment loan">
+            <label for="opt-loan">I need an equipment loan</label>
+          </div>
+          <div class="choice">
+            <input type="checkbox" id="opt-volunteer" name="interests" value="I can volunteer at events">
+            <label for="opt-volunteer">I can volunteer at events</label>
+          </div>
+          <div class="choice">
+            <input type="checkbox" id="opt-updates" name="interests" value="Send me email updates">
+            <label for="opt-updates">Send me email updates</label>
+          </div>
+          <span class="error" id="interests-error" role="alert"></span>
+        </fieldset>
+
+        <div class="field">
+          <label for="comments">Comments (optional, 200 characters maximum)</label>
+          <textarea id="comments" name="comments"></textarea>
+          <span class="counter" id="comment-count" aria-live="polite">0 / 200 characters</span>
+          <span class="error" id="comments-error" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div class="button-row">
+        <button type="submit">Send request</button>
+        <button type="reset" class="secondary">Reset form</button>
+      </div>
+    </form>
+
+    <div id="confirmation" class="panel hidden" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Aperture Society - student project for Web Technologies, Assignment 3. All details are dummy data.</p>
+  </footer>
+
+  <script src="registration.js"></script>
+</body>
+</html>
