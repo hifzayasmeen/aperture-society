@@ -51,6 +51,6 @@ Program output: subtotal 2100.00, discount 0.00, service 200.00, total **2300.00
 | Console errors | Opened all three pages in Chromium and used the features | No errors or warnings |
 | HTML validation | **Student to run** each page through https://validator.w3.org/#validate_by_upload and paste a screenshot | _Record "0 errors" or the fixes you made_ |
 
-## 4. Screenshots (folder `screenshots/`)
+## 4. Screenshots (in the main repository folder)
 
 `01-home.png`, `02-planner.png`, `03-validation-errors.png`, `04-success.png`, `05-planner-mobile.png`, `06-form-mobile.png`. Add the two HTML validation screenshots yourself.
