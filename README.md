@@ -23,4 +23,4 @@ One limitation is that the plan is stored only in memory. Refreshing the page, o
 
 ## Assistance Declaration
 
-*(Edit this so it is true for you.)* AI assistance (Claude by Anthropic) was used to generate the first version of the code, the documentation and the test script. I read the code, ran it in the browser, checked the two manual quotations by hand, and can explain every function. The topic, data and business rule were chosen with the assistant. No other external code was copied; the course notes and MDN were my references.
+AI assistance (Claude by Anthropic) was used to generate the first version of the code, the documentation and the test script. I read the code, ran it in the browser, checked the two manual quotations by hand, and can explain every function. The topic, data and business rule were chosen with the assistant. No other external code was copied; the course notes and MDN were my references.
