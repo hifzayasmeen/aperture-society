@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperture Society - Activity Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="brand">Aperture Society</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html" class="current">Activity Planner</a></li>
+        <li><a href="registration.html">Membership Request</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="film-edge" aria-hidden="true"></div>
+
+  <main>
+    <h1>Activity Planner</h1>
+    <p class="note">
+      <strong>Rule - training before trips:</strong> a Field Trip can only be added when your plan
+      already has at least one Workshop. If you remove your last Workshop, any Field Trips are
+      removed too, so every trip is always backed by some training.
+    </p>
+
+    <div id="plan-message" class="msg msg-info" role="status">Welcome! Add an activity to start your plan.</div>
+
+    <div class="planner-grid">
+      <!-- LEFT: catalogue with search + filter -->
+      <section class="panel" aria-labelledby="catalogue-heading">
+        <h2 id="catalogue-heading">Available activities</h2>
+
+        <div class="filter-bar">
+          <div>
+            <label for="search-input">Search by name</label>
+            <input type="text" id="search-input" name="search" placeholder="e.g. portrait">
+          </div>
+          <div>
+            <label for="category-filter">Category</label>
+            <select id="category-filter" name="category">
+              <option value="All">All categories</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Field Trip">Field Trip</option>
+              <option value="Competition">Competition</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" id="reset-filter" class="secondary">Show full list</button>
+          </div>
+        </div>
+
+        <p id="result-count" class="counter" aria-live="polite"></p>
+        <p id="no-results" class="msg msg-info hidden">
+          No activities match your search. Try a shorter word or choose "All categories".
+        </p>
+
+        <div class="table-wrap">
+          <table id="catalogue-table">
+            <caption class="hidden">Activities you can add to your plan</caption>
+            <thead>
+              <tr>
+                <th scope="col">Activity</th>
+                <th scope="col">Category</th>
+                <th scope="col" class="num">Price (PKR)</th>
+                <th scope="col" class="num">Max per plan</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RIGHT: quotation -->
+      <aside class="panel" id="quotation-panel" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Your quotation</h2>
+        <p id="quote-error" class="msg msg-error hidden" role="alert"></p>
+        <dl class="quote">
+          <div><dt>Distinct activities</dt><dd id="quote-count">0</dd></div>
+          <div><dt>Subtotal</dt><dd id="quote-subtotal">PKR 0.00</dd></div>
+          <div><dt id="discount-label">Discount</dt><dd id="quote-discount">PKR 0.00</dd></div>
+          <div><dt>Service charge</dt><dd id="quote-service">PKR 0.00</dd></div>
+          <div class="final"><dt>Final total</dt><dd id="quote-total">PKR 0.00</dd></div>
+        </dl>
+
+        <h3>Check your budget</h3>
+        <label for="budget-input">Budget (PKR)</label>
+        <input type="text" id="budget-input" name="budget" inputmode="decimal" placeholder="e.g. 5000">
+        <button type="button" id="budget-button" class="small">Check budget</button>
+        <p id="budget-result" class="msg hidden" role="status"></p>
+      </aside>
+    </div>
+
+    <!-- Selected plan -->
+    <section class="panel" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">My plan</h2>
+      <p id="plan-empty" class="msg msg-info">Your plan is empty. Use "Add to plan" above.</p>
+      <div class="table-wrap">
+        <table id="plan-table">
+          <caption class="hidden">Activities in your plan</caption>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col" class="num">Unit price</th>
+              <th scope="col">Quantity</th>
+              <th scope="col" class="num">Line cost</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><button type="button" id="clear-button" class="secondary">Clear plan</button></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Aperture Society - student project for Web Technologies, Assignment 3. All details are dummy data.</p>
+  </footer>
+
+  <!-- Order matters: data first, then the planner logic that uses it -->
+  <script src="data.js"></script>
+  <script src="planner.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperture Society - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="brand">Aperture Society</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" class="current">Home</a></li>
+        <li><a href="planner.html">Activity Planner</a></li>
+        <li><a href="registration.html">Membership Request</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="film-edge" aria-hidden="true"></div>
+
+  <main>
+    <section class="panel" id="intro">
+      <h1>Your semester of photography, planned in minutes</h1>
+      <p>
+        Aperture Society is a university photography and film club. This small web
+        application lets a member browse our workshops, field trips and competitions,
+        build a plan, see the fee quotation, check it against a budget and then send a
+        membership request.
+      </p>
+      <!-- Inline JavaScript event handler (the ONLY inline handler in the project) -->
+      <button type="button" onclick="alert('Welcome to Aperture Society! Open the Activity Planner to start building your plan.')">
+        Say hello
+      </button>
+    </section>
+
+    <section class="panel" id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">What is on offer right now</h2>
+      <p>These numbers are calculated from the activity data, not typed by hand.</p>
+      <div class="film-strip">
+        <div class="frame">
+          <p class="frame-label">Activities available</p>
+          <p class="frame-value" id="summary-count">...</p>
+        </div>
+        <div class="frame">
+          <p class="frame-label">Lowest price</p>
+          <p class="frame-value" id="summary-lowest">...</p>
+        </div>
+        <div class="frame">
+          <p class="frame-label">Highest price</p>
+          <p class="frame-value" id="summary-highest">...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="how-it-works">
+      <h2>How it works</h2>
+      <p>
+        Go to the <a href="planner.html">Activity Planner</a>, search or filter the list and add
+        activities with a quantity. Three or more different activities earn a discount, and a
+        small service charge is added to every plan. When you are happy, fill in the
+        <a href="registration.html">Membership Request</a> form.
+      </p>
+      <p class="note">
+        <strong>JavaScript required:</strong> the planner and the form need JavaScript to work.
+        If scripting is turned off or unavailable in your browser, please contact the
+        Aperture Society office at <em>society@example.edu</em> and we will help you by email.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Aperture Society - student project for Web Technologies, Assignment 3. All details are dummy data.</p>
+  </footer>
+
+  <!-- data.js first, so catalogue exists when the embedded script runs -->
+  <script src="data.js"></script>
+
+  <!-- Embedded JavaScript: summary calculations for the Home page -->
+  <script>
+    // Works out the count and the lowest/highest price from the catalogue array.
+    // Takes the array as a parameter and returns an object with the three results.
+    function summariseCatalogue(records) {
+      let available = 0;
+      let lowest = null;   // null until we have seen the first available record
+      let highest = null;
+
+      for (let i = 0; i < records.length; i++) {
+        const record = records[i];
+        if (record.capacity > 0) {          // only count records that still have places
+          available++;
+          if (lowest === null || record.price < lowest) {
+            lowest = record.price;
+          }
+          if (highest === null || record.price > highest) {
+            highest = record.price;
+          }
+        }
+      }
+      return { available: available, lowest: lowest, highest: highest };
+    }
+
+    const summary = summariseCatalogue(catalogue);
+    document.getElementById("summary-count").textContent = summary.available;
+
+    // lowest/highest stay null only when there are no records at all
+    if (summary.lowest !== null) {
+      document.getElementById("summary-lowest").textContent = "PKR " + summary.lowest.toFixed(2);
+      document.getElementById("summary-highest").textContent = "PKR " + summary.highest.toFixed(2);
+    } else {
+      document.getElementById("summary-lowest").textContent = "n/a";
+      document.getElementById("summary-highest").textContent = "n/a";
+    }
+  </script>
+</body>
+</html>
